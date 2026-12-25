@@ -41,9 +41,11 @@ footer{text-align:center;padding:30px;border-top:2px solid #0f6b38;opacity:.8}
 [hidden]{display:none!important}
 #cd{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap;text-align:center}#cd p{width:100%;font-weight:800;color:#f2c14e}#cd div{background:#a30f1c;border-radius:12px;padding:10px;min-width:70px}#cd b{display:block;font-size:30px}
 .gifts{align-items:start}.gift.shut .box>:not(h3):not(.dur):not(.open){display:none}.gift.shut{cursor:pointer}.gift.shut .box{min-height:230px;justify-content:center;background:linear-gradient(90deg,transparent calc(50% - 16px),var(--r) 0 calc(50% + 16px),transparent 0),linear-gradient(var(--c),var(--d))}.gift.shut h3,.gift.shut .dur{background:var(--d);border-radius:8px}.open{display:none;background:#f2c14e;color:#111;border:0;border-radius:30px;padding:12px;font-weight:800;margin-top:14px;cursor:pointer}.shut .open{display:block}.lid{transition:transform .4s}.gift:not(.shut) .lid{transform:translateY(-14px) rotate(-4deg)}.gift:not(.shut) .box>*{animation:pop .5s}@keyframes pop{from{opacity:0;transform:scale(.7)}}
+#lang{background:#f2c14e;color:#111;border:0;border-radius:20px;padding:4px 16px;font:800 14px 'Segoe UI',Tahoma,sans-serif;cursor:pointer}
+[dir=rtl] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:'Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.35}[dir=rtl] nav b,[dir=rtl] .price span{letter-spacing:0}[dir=rtl] ul{text-align:right}
 </style></head><body>
 <div class="banner">🎄 HOLIDAY OFFER — 50% OFF EVERY PACKAGE 🎁</div>
-<nav><a href="#home"><b>HAZEM DIAA</b></a><div><a href="#about">About</a><a href="#packages">Packages</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></nav>
+<nav><a href="#home"><b>HAZEM DIAA</b></a><div><a href="#about">About</a><a href="#packages">Packages</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><button id="lang" type="button" translate="no">العربية</button></div></nav>
 
 <section class="hero" id="home"><div><p>Personal Online Coaching</p><h1>Build The Physique You Were Made For.</h1>
 <p>Premium 1-on-1 online coaching for men who are done guessing. Structured training, precise nutrition, and daily accountability — built around your life.</p>
@@ -100,19 +102,126 @@ footer{text-align:center;padding:30px;border-top:2px solid #0f6b38;opacity:.8}
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
 var v=function(i){return document.getElementById(i).value};
-var t="Hello Hazem!\nName: "+v('n')+"\nPhone: "+v('p')+"\nPackage: "+v('s')+"\nMessage: "+v('m');
+var ar=document.documentElement.lang==='ar';var o=document.getElementById('s');var pk=o.options[o.selectedIndex].textContent;
+var t=(ar?"أهلًا يا حازم!\nالاسم: ":"Hello Hazem!\nName: ")+v('n')+(ar?"\nالتليفون: ":"\nPhone: ")+v('p')+(ar?"\nالباقة: ":"\nPackage: ")+pk+(ar?"\nالرسالة: ":"\nMessage: ")+v('m');
 var a=document.getElementById("go");a.href="https://wa.me/201018845311?text="+encodeURIComponent(t);a.hidden=false});
 for(var i=0;i<25;i++){var x=document.createElement('span');x.className='snow';x.textContent='❄';x.style.left=Math.random()*98+'vw';x.style.animationDuration=8+Math.random()*10+'s';x.style.animationDelay=-Math.random()*18+'s';document.body.appendChild(x)}
 </script><script>
 (function(){
 document.querySelectorAll('.gift').forEach(function(g){var b=document.createElement('button');b.className='open';b.textContent='🎁 Tap to open';g.querySelector('.box').appendChild(b);g.classList.add('shut');g.addEventListener('click',function(){g.classList.remove('shut')})});
 var end=Date.parse('2027-01-01T00:00:00+02:00'),c=document.getElementById('cd'),t;
-function over(){clearInterval(t);c.remove();var b=document.querySelector('.banner');if(b)b.remove();
+function over(){clearInterval(t);var L=window.i18n?i18n.get():'en';if(window.i18n)i18n.set('en');c.remove();var b=document.querySelector('.banner');if(b)b.remove();
 document.querySelectorAll('.price').forEach(function(p){var s=p.querySelector('s');p.querySelector('strong').textContent=s.textContent;s.remove();p.querySelector('span').remove()});
 document.querySelectorAll('.gift a.btn').forEach(function(a){a.href=a.href.replace(/%20at%20the%20holiday.*?\.%20/,'.%20')});
-document.querySelectorAll('#s option').forEach(function(o){o.textContent=o.textContent.replace(/EGP ([\d,]+)/,function(m,n){return 'EGP '+(2*+n.replace(',','')).toLocaleString('en-US')})})}
+document.querySelectorAll('#s option').forEach(function(o){o.textContent=o.textContent.replace(/EGP ([\d,]+)/,function(m,n){return 'EGP '+(2*+n.replace(',','')).toLocaleString('en-US')})});
+var h=document.querySelector('#packages h2');h.textContent='🎁 Choose Your Package';
+document.querySelectorAll('.gift a.btn').forEach(function(a){a.textContent='Choose This Package'});
+document.title='HAZEM DIAA — Online Coaching';
+if(window.i18n){i18n.offerOver();i18n.set(L)}}
 function tick(){var s=Math.floor((end-Date.now())/1000);if(s<=0){over();return}
-c.innerHTML='<p>⏳ 50% OFF ends in</p>'+[[s/86400,'Days'],[s/3600%24,'Hours'],[s/60%60,'Minutes'],[s%60,'Seconds']].map(function(x){return '<div><b>'+Math.floor(x[0])+'</b>'+x[1]+'</div>'}).join('')}
+c.innerHTML='<p>⏳ 50% OFF ends in</p>'+[[s/86400,'Days'],[s/3600%24,'Hours'],[s/60%60,'Minutes'],[s%60,'Seconds']].map(function(x){return '<div><b>'+Math.floor(x[0])+'</b>'+x[1]+'</div>'}).join('');if(window.i18n)i18n.refresh(c)}
 t=setInterval(tick,1000);tick();
+})();
+</script><script>
+(function(){
+var D={
+"Holiday Coaching Offer":"عرض الأعياد",
+"HAZEM DIAA — Holiday Coaching Offer":"حازم ضياء — عرض الأعياد على التدريب",
+"HAZEM DIAA — Online Coaching":"حازم ضياء — تدريب أونلاين",
+"🎄 HOLIDAY OFFER — 50% OFF EVERY PACKAGE 🎁":"🎄 عرض الأعياد — خصم 50% على كل الباقات 🎁",
+"HAZEM DIAA":"حازم ضياء","About":"عني","Packages":"الباقات","Results":"النتايج","FAQ":"الأسئلة","Contact":"تواصل",
+"Personal Online Coaching":"تدريب شخصي أونلاين",
+"Build The Physique You Were Made For.":"ابني الجسم اللي تستحقه.",
+"Premium 1-on-1 online coaching for men who are done guessing. Structured training, precise nutrition, and daily accountability — built around your life.":"تدريب أونلاين خاص (واحد لواحد) للرجالة اللي زهقت من التخمين. تمرين منظم، تغذية مظبوطة، ومتابعة يومية — على مقاس حياتك.",
+"Open Your Gift":"افتح هديتك","Contact on WhatsApp":"كلمني على واتساب","About Hazem":"مين حازم",
+"I'm Hazem Diaa — a personal online coach dedicated to helping serious men transform their body and their standards. With years spent under the bar and in the coaching seat, I've built a method that blends progressive training, sustainable nutrition, and honest accountability. My specialties: muscle building, fat loss, strength progression, and rebuilding the discipline that carries into every part of life. You bring the commitment. I'll bring the plan.":"أنا حازم ضياء، مدرب شخصي أونلاين، بساعد الرجالة الجادة تغيّر جسمها ومستواها. بعد سنين تمرين وتدريب، عملت طريقة بتجمع بين التمرين المتدرج، والتغذية اللي تقدر تكمل عليها، والمتابعة بصراحة. تخصصي: بناء العضل، حرق الدهون، زيادة القوة، وبناء الانضباط اللي بيفرق في كل حاجة في حياتك. إنت عليك الالتزام، وأنا عليّا الخطة.",
+"Years Experience":"سنين خبرة","Clients Coached":"متدرب",
+"🎁 Choose Your Gift Box":"🎁 اختار صندوق هديتك","🎁 Choose Your Package":"🎁 اختار باقتك",
+"MOST POPULAR":"الأكثر طلبًا","BEST VALUE":"أفضل قيمة",
+"Basic":"الأساسية","Pro":"برو","VIP Coaching":"تدريب VIP","Transformation":"التحوّل",
+"3 Months":"3 شهور","6 Months":"6 شهور","50% OFF":"خصم 50%",
+"A focused 3-month foundation to build real, steady progress.":"أساس قوي لمدة 3 شهور عشان تتقدم بثبات.",
+"Best for: newcomers ready to commit to consistent training":"مناسبة لـ: المبتدئين المستعدين يلتزموا بالتمرين",
+"Personalized workout plan":"خطة تمرين مخصوصة ليك","Personalized nutrition plan":"خطة تغذية مخصوصة ليك","Monthly plan adjustments":"تعديل الخطة كل شهر","Progress tracking":"متابعة التقدم",
+"Everything in Basic, with closer guidance and support.":"كل اللي في الأساسية، مع متابعة ودعم أقرب.",
+"Best for: lifters who want weekly accountability and support":"مناسبة لـ: اللي عايز متابعة ودعم كل أسبوع",
+"Everything in Basic":"كل اللي في الأساسية","Weekly check-ins":"متابعة أسبوعية","Weekly plan adjustments":"تعديل الخطة كل أسبوع","WhatsApp support":"دعم على واتساب","Detailed progress tracking":"متابعة تفصيلية للتقدم","Exercise guidance":"إرشاد في التمارين",
+"Everything in Pro, with priority access and deeper coaching.":"كل اللي في برو، مع أولوية في الرد وتدريب أعمق.",
+"Best for: serious clients wanting maximum attention":"مناسبة لـ: الجادين اللي عايزين أقصى اهتمام",
+"Everything in Pro":"كل اللي في برو","More frequent check-ins":"متابعة على فترات أقرب","Priority WhatsApp support":"أولوية في دعم الواتساب","Exercise form & technique review":"مراجعة الأداء والتكنيك","More frequent plan adjustments":"تعديلات أكتر على الخطة","Personalized supplement guidance":"إرشاد للمكملات على حسب حالتك","Priority coaching support":"أولوية في المتابعة",
+"A full 6-month transformation with continuous coaching support.":"رحلة تحوّل كاملة 6 شهور مع متابعة مستمرة.",
+"Best for: those committed to a complete, lasting transformation":"مناسبة لـ: اللي عايز تغيير كامل ويستمر",
+"Full personalized workout plan":"خطة تمرين كاملة مخصوصة","Full personalized nutrition plan":"خطة تغذية كاملة مخصوصة","Regular plan adjustments":"تعديلات منتظمة على الخطة","Exercise form review":"مراجعة أداء التمارين","Continuous coaching support":"دعم مستمر من المدرب",
+"Unwrap This Offer":"افتح العرض ده","Choose This Package":"اختار الباقة دي","🎁 Tap to open":"🎁 دوس عشان تفتح",
+"My Own Journey":"رحلتي أنا","Before":"قبل","After":"بعد","Frequently Asked":"أسئلة متكررة",
+"How do I start coaching with Hazem?":"أبدأ مع حازم إزاي؟",
+"Pick a package, then message me on WhatsApp. We'll have a quick call to understand your goals, training history, and lifestyle before I build your plan.":"اختار باقة وابعتلي على واتساب. هنعمل مكالمة سريعة أفهم فيها هدفك وتمرينك قبل كده ونظام يومك، وبعدين أعملك الخطة.",
+"Do I need a gym membership or equipment?":"لازم أشترك في جيم أو يكون عندي أدوات؟",
+"Not necessarily. I design programs for both gym and home setups — you just need to tell me what equipment (if any) you have access to.":"مش شرط. بعمل برامج للجيم وللبيت، بس قولّي إيه الأدوات المتاحة عندك لو فيه.",
+"How are training programs delivered?":"البرنامج بيوصلني إزاي؟",
+"You'll receive your full program through a shared app with video demos for every exercise, plus notes on sets, reps, and progression.":"البرنامج كامل بيوصلك على أبلكيشن مشترك، فيه فيديو لكل تمرين وملاحظات عن المجموعات والعدات والتدرج.",
+"How often do we check in?":"المتابعة كل قد إيه؟",
+"It depends on your package — weekly or bi-weekly check-ins where we review your progress, photos, and measurements, and adjust the plan.":"على حسب الباقة: كل أسبوع أو كل أسبوعين، بنراجع تقدمك وصورك ومقاساتك ونعدل الخطة.",
+"Is the nutrition plan customized to my food preferences?":"خطة الأكل بتكون على حسب الأكل اللي بحبه؟",
+"Yes. The meal plan is built around your goals, preferences, and daily routine, and updated as your progress demands.":"أيوه. نظام الأكل بيتعمل على حسب هدفك وذوقك ويومك، وبيتحدث مع تقدمك.",
+"Can I coach with you if I live outside Egypt?":"ينفع أتمرن معاك وأنا برا مصر؟",
+"Absolutely. I coach clients worldwide — everything is delivered online, and check-ins happen over WhatsApp or video calls.":"أكيد. بدرب ناس من كل العالم، كل حاجة أونلاين والمتابعة على واتساب أو مكالمات فيديو.",
+"What happens after I join?":"إيه اللي بيحصل بعد ما أشترك؟",
+"Within 24–48 hours you'll get your onboarding questionnaire, your training and nutrition plan, and your first check-in schedule.":"خلال 24 لـ 48 ساعة هيوصلك استبيان البداية، وخطة التمرين والتغذية، وميعاد أول متابعة.",
+"How long until I see results?":"النتيجة بتبان بعد قد إيه؟",
+"Most clients notice strength and energy changes within 2–3 weeks, with visible body composition shifts by weeks 6–8 when the plan is followed.":"أغلب المتدربين بيحسوا بفرق في القوة والطاقة خلال أسبوعين لـ 3، والفرق في شكل الجسم بيبان من الأسبوع 6 لـ 8 مع الالتزام بالخطة.",
+"Start Your Transformation":"ابدأ تغييرك","💬 WhatsApp":"💬 واتساب","📸 Instagram @h4z3m_d1aa":"📸 إنستجرام ‎@h4z3m_d1aa","🎵 TikTok: Hazem diaa":"🎵 تيك توك: Hazem diaa","👍 Facebook hazemdiaa":"👍 فيسبوك hazemdiaa",
+"Full Name":"الاسم بالكامل","Phone Number":"رقم التليفون","Choose a package":"اختار باقة","Message":"رسالتك",
+"Prepare my message":"جهّز رسالتي","Open WhatsApp to send it":"افتح واتساب وابعتها",
+"Cairo, Egypt — Coaching Worldwide":"القاهرة، مصر — تدريب لكل العالم",
+"© 2026 HAZEM DIAA. All rights reserved.":"© 2026 حازم ضياء. جميع الحقوق محفوظة.",
+"⏳ 50% OFF ends in":"⏳ خصم 50% هيخلص بعد","Days":"يوم","Hours":"ساعة","Minutes":"دقيقة","Seconds":"ثانية"
+};
+var lang='en';
+function tr(s){
+  var k=s.trim();if(!k||lang!=='ar')return s;
+  var r=D[k],m;
+  if(!r&&(m=k.match(/^EGP ([\d,]+)$/)))r=m[1]+' جنيه';
+  if(!r&&(m=k.match(/^(.+) — (\d) Months — EGP ([\d,]+)$/)))r=(D[m[1]]||m[1])+' — '+m[2]+' شهور — '+m[3]+' جنيه';
+  return r?s.replace(k,function(){return r}):s;
+}
+function walk(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){
+    if(n.parentNode.closest('script,style,#lang'))continue;
+    if(n._en===undefined||n.nodeValue!==n._out)n._en=n.nodeValue;
+    n._out=tr(n._en);n.nodeValue=n._out;
+  }
+}
+function waText(href){
+  if(lang!=='ar')return href;
+  var m=decodeURIComponent(href).match(/interested in the (.+?) package \((\d) Months\)(?: at the holiday price of EGP ([\d,]+))?/);
+  if(!m)return href;
+  var t='أهلًا يا حازم، أنا مهتم بباقة '+D[m[1]]+' ('+m[2]+' شهور)'+(m[3]?' بسعر العرض '+m[3]+' جنيه':'')+'. ابعتلي تفاصيل الدفع لو سمحت.';
+  return href.split('?')[0]+'?text='+encodeURIComponent(t);
+}
+var title=document.title;
+function setLang(l){
+  lang=l;var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  walk(document.body);
+  document.querySelectorAll('[placeholder]').forEach(function(e){e._ph=e._ph||e.placeholder;e.placeholder=tr(e._ph)});
+  document.querySelectorAll('.gift a.btn').forEach(function(a){a._en=a._en||a.href;a.href=waText(a._en)});
+  var c=document.getElementById('cd');if(c)c.dir=h.dir;
+  document.title=tr(title);
+  document.getElementById('lang').textContent=l==='ar'?'English':'العربية';
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+window.i18n={
+  set:setLang,
+  get:function(){return lang},
+  refresh:function(el){walk(el)},
+  offerOver:function(){
+    title='HAZEM DIAA — Online Coaching';
+    document.querySelectorAll('.gift a.btn').forEach(function(a){delete a._en});
+  }
+};
+document.getElementById('lang').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar')});
+var saved;try{saved=localStorage.getItem('lang')}catch(e){}
+if(saved==='ar')setLang('ar');
 })();
 </script></body></html>
