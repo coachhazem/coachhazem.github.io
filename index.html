@@ -39,6 +39,7 @@ footer{text-align:center;padding:30px;border-top:2px solid #0f6b38;opacity:.8}
 .snow{position:fixed;top:-20px;pointer-events:none;z-index:8;animation:fall linear infinite;opacity:.6}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
 [hidden]{display:none!important}
+html.intro .snow{animation-play-state:paused}
 #cd{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap;text-align:center}#cd p{width:100%;font-weight:800;color:#f2c14e}#cd div{background:#a30f1c;border-radius:12px;padding:10px;min-width:70px}#cd b{display:block;font-size:30px}
 .gifts{align-items:start}.gift.shut .box>:not(h3):not(.dur):not(.open){display:none}.gift.shut{cursor:pointer}.gift.shut .box{min-height:230px;justify-content:center;background:linear-gradient(90deg,transparent calc(50% - 16px),var(--r) 0 calc(50% + 16px),transparent 0),linear-gradient(var(--c),var(--d))}.gift.shut h3,.gift.shut .dur{background:var(--d);border-radius:8px}.open{display:none;background:#f2c14e;color:#111;border:0;border-radius:30px;padding:12px;font-weight:800;margin-top:14px;cursor:pointer}.shut .open{display:block}.lid{transition:transform .4s}.gift:not(.shut) .lid{transform:translateY(-14px) rotate(-4deg)}.gift:not(.shut) .box>*{animation:pop .5s}@keyframes pop{from{opacity:0;transform:scale(.7)}}
 #lang{background:#f2c14e;color:#111;border:0;border-radius:20px;padding:4px 16px;font:800 14px 'Segoe UI',Tahoma,sans-serif;cursor:pointer}
@@ -76,17 +77,17 @@ footer{text-align:center;padding:30px;border-top:2px solid #0f6b38;opacity:.8}
 <article class="gift red"><em class="tag">MOST POPULAR</em><div class="bow"><i></i><i></i><b></b></div>
 <div class="lid"></div><div class="box"><h3>Pro</h3><p class="dur">3 Months</p>
 <p class="price"><s>EGP 1,800</s><strong>EGP 1,260</strong><span>30% OFF</span></p>
-<p>Everything in Basic, with closer guidance and support.</p><p class="best">Best for: lifters who want weekly accountability and support</p><ul><li>Everything in Basic</li><li>Weekly check-ins</li><li>Weekly plan adjustments</li><li>WhatsApp support</li><li>Detailed progress tracking</li><li>Exercise guidance</li></ul>
+<p>Everything in Basic, with closer guidance and support.</p><p class="best">Best for: lifters who want weekly accountability and support</p><ul><li>Everything in Basic</li><li>Weekly check-ins</li><li>Weekly plan adjustments</li><li>WhatsApp support</li><li>Detailed progress tracking</li><li>Exercise guidance</li><li>Exercise demo videos</li></ul>
 <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/201018845311?text=Hello%20Hazem%2C%20I%27m%20interested%20in%20the%20Pro%20package%20%283%20Months%29%20at%20the%20holiday%20price%20of%20EGP%201%2C260.%20Please%20send%20me%20the%20payment%20details.">Unwrap This Offer</a></div></article>
 <article class="gift green"><div class="bow"><i></i><i></i><b></b></div>
 <div class="lid"></div><div class="box"><h3>VIP Coaching</h3><p class="dur">3 Months</p>
 <p class="price"><s>EGP 2,400</s><strong>EGP 1,680</strong><span>30% OFF</span></p>
-<p>Everything in Pro, with priority access and deeper coaching.</p><p class="best">Best for: serious clients wanting maximum attention</p><ul><li>Everything in Pro</li><li>More frequent check-ins</li><li>Priority WhatsApp support</li><li>Exercise form & technique review</li><li>More frequent plan adjustments</li><li>Personalized supplement guidance</li><li>Priority coaching support</li></ul>
+<p>Everything in Pro, with priority access and deeper coaching.</p><p class="best">Best for: serious clients wanting maximum attention</p><ul><li>Everything in Pro</li><li>More frequent check-ins</li><li>Priority WhatsApp support</li><li>Exercise form & technique review</li><li>More frequent plan adjustments</li><li>Personalized supplement guidance</li><li>Priority coaching support</li><li>Exercise demo videos</li></ul>
 <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/201018845311?text=Hello%20Hazem%2C%20I%27m%20interested%20in%20the%20VIP%20Coaching%20package%20%283%20Months%29%20at%20the%20holiday%20price%20of%20EGP%201%2C680.%20Please%20send%20me%20the%20payment%20details.">Unwrap This Offer</a></div></article>
 <article class="gift red"><em class="tag">BEST VALUE</em><div class="bow"><i></i><i></i><b></b></div>
 <div class="lid"></div><div class="box"><h3>Transformation</h3><p class="dur">6 Months</p>
 <p class="price"><s>EGP 3,200</s><strong>EGP 2,240</strong><span>30% OFF</span></p>
-<p>A full 6-month transformation with continuous coaching support.</p><p class="best">Best for: those committed to a complete, lasting transformation</p><ul><li>Full personalized workout plan</li><li>Full personalized nutrition plan</li><li>Weekly check-ins</li><li>Regular plan adjustments</li><li>WhatsApp support</li><li>Progress tracking</li><li>Exercise form review</li><li>Continuous coaching support</li></ul>
+<p>A full 6-month transformation with continuous coaching support.</p><p class="best">Best for: those committed to a complete, lasting transformation</p><ul><li>Full personalized workout plan</li><li>Full personalized nutrition plan</li><li>Weekly check-ins</li><li>Regular plan adjustments</li><li>WhatsApp support</li><li>Progress tracking</li><li>Exercise form review</li><li>Continuous coaching support</li><li>Exercise demo videos</li></ul>
 <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/201018845311?text=Hello%20Hazem%2C%20I%27m%20interested%20in%20the%20Transformation%20package%20%286%20Months%29%20at%20the%20holiday%20price%20of%20EGP%202%2C240.%20Please%20send%20me%20the%20payment%20details.">Unwrap This Offer</a></div></article>
 </div></section>
 
@@ -160,7 +161,7 @@ var D={
 "A full 6-month transformation with continuous coaching support.":"رحلة تحوّل كاملة 6 شهور مع متابعة مستمرة.",
 "Best for: those committed to a complete, lasting transformation":"مناسبة لـ: اللي عايز تغيير كامل ويستمر",
 "Full personalized workout plan":"خطة تمرين كاملة مخصوصة","Full personalized nutrition plan":"خطة تغذية كاملة مخصوصة","Regular plan adjustments":"تعديلات منتظمة على الخطة","Exercise form review":"مراجعة أداء التمارين","Continuous coaching support":"دعم مستمر من المدرب",
-"Unwrap This Offer":"افتح العرض ده","Choose This Package":"اختار الباقة دي","🎁 Tap to open":"🎁 دوس عشان تفتح",
+"Exercise demo videos":"فيديوهات شرح للتمارين","Unwrap This Offer":"افتح العرض ده","Choose This Package":"اختار الباقة دي","🎁 Tap to open":"🎁 دوس عشان تفتح",
 "My Own Journey":"رحلتي أنا","Before":"قبل","After":"بعد","Frequently Asked":"أسئلة متكررة",
 "How do I start coaching with Hazem?":"أبدأ مع حازم إزاي؟",
 "Pick a package, then message me on WhatsApp. We'll have a quick call to understand your goals, training history, and lifestyle before I build your plan.":"اختار باقة وابعتلي على واتساب. هنعمل مكالمة سريعة أفهم فيها هدفك وتمرينك قبل كده ونظام يومك، وبعدين أعملك الخطة.",
@@ -243,40 +244,64 @@ var loc=document.getElementById('iloc'),skip=document.getElementById('skip');
 loc.textContent=ar?'📍 القاهرة، مصر':'📍 Cairo, Egypt';skip.textContent=ar?'تخطي':'Skip';
 document.getElementById('iname').textContent=ar?'حازم ضياء':'HAZEM DIAA';
 document.getElementById('iname').style.opacity=0;
-document.documentElement.style.overflow='hidden';
-function size(){var d=Math.min(devicePixelRatio||1,2);W=el.clientWidth;H=el.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
-size();addEventListener('resize',size);
+document.documentElement.style.overflow='hidden';document.documentElement.classList.add('intro');
+function size(){var d=Math.min(devicePixelRatio||1,1.5);W=el.clientWidth;H=el.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();function onsize(){size();if(stopped&&!done)render(T)}addEventListener('resize',onsize);
 var stars=[];for(var i=0;i<120;i++)stars.push([Math.random(),Math.random(),Math.random()*1.4+.3]);
-var lon0,lat0,rad;
-function proj(lo,la){var l=(lo-lon0)*R,p=la*R,q=lat0*R,z=Math.sin(q)*Math.sin(p)+Math.cos(q)*Math.cos(p)*Math.cos(l);
-var X=Math.cos(p)*Math.sin(l),Y=Math.cos(q)*Math.sin(p)-Math.sin(q)*Math.cos(p)*Math.cos(l);
-if(z<0){var k=Math.sqrt(X*X+Y*Y)||1;X/=k;Y/=k}
-return [W/2+rad*X,H/2-rad*Y,z]}
-function path(r){var seen=false,pts=[];for(var i=0;i<r.length;i+=2){var p=proj(r[i],r[i+1]);if(p[2]>0)seen=true;pts.push(p)}
-if(!seen)return;pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath()}
+var rad,cl,sl,cq,sq,T=0,last=0,stopped=false;
+// every point is converted to 3D once, so each frame only rotates it (no trigonometry per point)
+function prep(r){var n=r.length/2,v=new Float32Array(n*3),a=0,b=0,d=0,i,m,min=1;
+for(i=0;i<n;i++){var l=r[2*i]*R,p=r[2*i+1]*R,k=Math.cos(p);a+=v[3*i]=k*Math.sin(l);b+=v[3*i+1]=Math.sin(p);d+=v[3*i+2]=k*Math.cos(l)}
+m=Math.sqrt(a*a+b*b+d*d)||1;a/=m;b/=m;d/=m;
+for(i=0;i<n;i++)min=Math.min(min,a*v[3*i]+b*v[3*i+1]+d*v[3*i+2]);
+var g=Math.acos(Math.max(-1,min));return{v:v,n:n,x:a,y:b,z:d,g:g,c:2*Math.sin(g/2)}}
+var geo={far:G.far.map(prep),near:G.near.map(prep),eg:G.eg.map(prep)},river=prep(nile);
+function view(lo,la){cl=Math.cos(lo*R);sl=Math.sin(lo*R);cq=Math.cos(la*R);sq=Math.sin(la*R)}
+function proj(a,b,d){var X=a*cl-d*sl,z=d*cl+a*sl,Y=b*cq-z*sq,Z=b*sq+z*cq;
+if(Z<0){var k=Math.sqrt(X*X+Y*Y)||1;X/=k;Y/=k}
+return[W/2+rad*X,H/2-rad*Y,Z]}
+function path(r){
+// skip shapes on the back of the planet or outside the screen
+if(r.g<1.4){var m=proj(r.x,r.y,r.z),e=rad*r.c+4;
+if(m[2]<-Math.sin(r.g))return;if(m[0]+e<0||m[0]-e>W||m[1]+e<0||m[1]-e>H)return}
+var v=r.v,px=0,py=0,open=false,i,seen=false;
+for(i=0;i<r.n;i++)if(v[3*i+1]*sq+(v[3*i+2]*cl+v[3*i]*sl)*cq>0){seen=true;break}
+if(!seen)return;
+for(i=0;i<r.n;i++){var p=proj(v[3*i],v[3*i+1],v[3*i+2]);
+if(!open){x.moveTo(p[0],p[1]);open=true}else if(Math.abs(p[0]-px)+Math.abs(p[1]-py)<1.5)continue;else x.lineTo(p[0],p[1]);px=p[0];py=p[1]}
+x.closePath()}
 function shapes(list,fill,line,w){x.beginPath();list.forEach(path);x.fillStyle=fill;x.fill();x.strokeStyle=line;x.lineWidth=w;x.stroke()}
 function ease(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-function draw(now){
-if(done)return;if(!start)start=now;var t=(now-start)/1000;
+function render(t){
 var turn=ease(t/2.6),zoom=ease((t-2)/2.8),base=Math.min(W,H)*.4;
-lon0=-110+(31.24+110)*turn;lat0=10+(30.04-10)*turn;rad=base*Math.pow(8,zoom);
-x.clearRect(0,0,W,H);x.fillStyle='#fff';stars.forEach(function(s){x.globalAlpha=.5*(1-zoom);x.fillRect(s[0]*W,s[1]*H,s[2],s[2])});x.globalAlpha=1;
+view(-110+(31.24+110)*turn,10+(30.04-10)*turn);rad=base*Math.pow(8,zoom);
+x.clearRect(0,0,W,H);
+if(zoom<1){x.fillStyle='#fff';x.globalAlpha=.5*(1-zoom);stars.forEach(function(s){x.fillRect(s[0]*W,s[1]*H,s[2],s[2])});x.globalAlpha=1}
+// cheap glow (replaces shadowBlur, which is very slow on phones)
+if(rad<Math.sqrt(W*W+H*H)/2){var o=x.createRadialGradient(W/2,H/2,rad,W/2,H/2,rad+30);o.addColorStop(0,'rgba(63,224,160,.55)');o.addColorStop(1,'rgba(63,224,160,0)');x.beginPath();x.arc(W/2,H/2,rad+30,0,7);x.fillStyle=o;x.fill()}
 var g=x.createRadialGradient(W/2-rad*.3,H/2-rad*.3,rad*.1,W/2,H/2,rad);g.addColorStop(0,'#1b6a8f');g.addColorStop(1,'#06233a');
-x.save();x.shadowColor='#3fe0a0';x.shadowBlur=35;x.beginPath();x.arc(W/2,H/2,rad,0,7);x.fillStyle=g;x.fill();x.restore();
-shapes(zoom>.35?G.near:G.far,'#14703c','#7fd6a355',1);
-shapes(G.eg,zoom>.2?'#c8101f':'#14703c','#f2c14e',zoom>.2?2:.5);
-if(zoom>.5){x.beginPath();[[0,18],[18,24]].forEach(function(k){for(var i=k[0];i<k[1];i+=2){var p=proj(nile[i],nile[i+1]);i===k[0]?x.moveTo(p[0],p[1]):x.lineTo(p[0],p[1])}});x.strokeStyle='#5cc8ff';x.lineWidth=2;x.globalAlpha=(zoom-.5)*2;x.stroke();x.globalAlpha=1}
-if(t>4.2){var p=proj(31.24,30.04),d=ease((t-4.2)/.5),y=p[1]-(1-d)*H*.4,pulse=(t*1.4)%1;
+x.beginPath();x.arc(W/2,H/2,rad,0,7);x.fillStyle=g;x.fill();
+shapes(zoom>.35?geo.near:geo.far,'#14703c','#7fd6a355',1);
+shapes(geo.eg,zoom>.2?'#c8101f':'#14703c','#f2c14e',zoom>.2?2:.5);
+if(zoom>.5){x.beginPath();[[0,9],[9,12]].forEach(function(k){for(var i=k[0];i<k[1];i++){var p=proj(river.v[3*i],river.v[3*i+1],river.v[3*i+2]);i===k[0]?x.moveTo(p[0],p[1]):x.lineTo(p[0],p[1])}});x.strokeStyle='#5cc8ff';x.lineWidth=2;x.globalAlpha=(zoom-.5)*2;x.stroke();x.globalAlpha=1}
+if(t>4.2){var l=31.24*R,q=30.04*R,p=proj(Math.cos(q)*Math.sin(l),Math.sin(q),Math.cos(q)*Math.cos(l)),d=ease((t-4.2)/.5),y=p[1]-(1-d)*H*.4,pulse=(t*1.4)%1;
 x.beginPath();x.arc(p[0],p[1],8+pulse*34,0,7);x.strokeStyle='rgba(242,193,78,'+(1-pulse)+')';x.lineWidth=3;x.stroke();
 x.beginPath();x.moveTo(p[0],y);x.bezierCurveTo(p[0]-30,y-30,p[0]-18,y-56,p[0],y-56);x.bezierCurveTo(p[0]+18,y-56,p[0]+30,y-30,p[0],y);x.fillStyle='#f2c14e';x.fill();
-x.beginPath();x.arc(p[0],y-37,7,0,7);x.fillStyle='#111';x.fill();loc.className='on'}
+x.beginPath();x.arc(p[0],y-37,7,0,7);x.fillStyle='#111';x.fill();loc.className='on'}}
+function draw(now){
+if(done)return;
+// a slow frame never makes the animation jump ahead
+if(last)T+=Math.min((now-last)/1000,.05);last=now;
+render(T);
+if(T>=6){stopped=true;pics();loc.className='on';timers.push(setTimeout(end,3000));return}
 requestAnimationFrame(draw)}
-function end(){if(done)return;done=true;timers.forEach(clearTimeout);document.documentElement.style.overflow='';el.classList.add('out');removeEventListener('resize',size);setTimeout(function(){el.remove()},750)}
+function end(){if(done)return;done=true;timers.forEach(clearTimeout);document.documentElement.style.overflow='';el.classList.add('out');removeEventListener('resize',onsize);document.documentElement.classList.remove('intro');setTimeout(function(){el.remove()},750)}
 skip.addEventListener('click',end);
 function pics(){var seen={},box=document.getElementById('ipics'),n=0;
 [].forEach.call(document.querySelectorAll('section .ph img'),function(im){var src=im.getAttribute('src');if(seen[src]||n>=4)return;seen[src]=1;var m=new Image();m.src=src;m.alt='';box.appendChild(m);timers.push(setTimeout(function(){m.className='on'},100+n*300));n++});
 el.classList.add('pics');loc.className='';document.getElementById('iname').style.opacity=1}
-timers.push(setTimeout(pics,6000),setTimeout(end,9000));
-requestAnimationFrame(draw);
+// start only after the page has finished loading, so the first frames are smooth
+var began=false;function go(){if(began||done)return;began=true;requestAnimationFrame(function(){requestAnimationFrame(draw)})}
+if(document.readyState==='complete')go();else{addEventListener('load',go);setTimeout(go,1500)}
 })();
 </script></body></html>
