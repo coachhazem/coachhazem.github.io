@@ -304,4 +304,13 @@ el.classList.add('pics');loc.className='';document.getElementById('iname').style
 var began=false;function go(){if(began||done)return;began=true;requestAnimationFrame(function(){requestAnimationFrame(draw)})}
 if(document.readyState==='complete')go();else{addEventListener('load',go);setTimeout(go,1500)}
 })();
-</script></body></html>
+</script><!-- visitor stats (GoatCounter): private dashboard at https://coachhazem.goatcounter.com -->
+<script>
+document.querySelectorAll('.gift').forEach(function(g){
+var name=g.querySelector('h3').textContent.trim(),sent=false;
+g.addEventListener('click',function(){
+if(sent||!window.goatcounter||!window.goatcounter.count)return;sent=true;
+window.goatcounter.count({path:'open-'+name.toLowerCase().replace(/ /g,'-'),title:'Opened package: '+name,event:true})})});
+</script>
+<script data-goatcounter="https://coachhazem.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
